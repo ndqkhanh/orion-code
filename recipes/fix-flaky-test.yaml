@@ -1,0 +1,19 @@
+name: fix-flaky-test
+description: Bisect and fix the flakiest pytest in the repo
+goal: Identify the flakiest test and propose a minimal fix
+params:
+  - name: max_runs
+    default: 30
+    type: int
+    description: how many times to repeat the suite
+  - name: target
+    default: tests
+    type: str
+tools: [read, grep, bash, edit]
+steps:
+  - run: pytest --collect-only -q $target
+  - run: pytest -p no:randomly $target -x  # minimal repro
+  - prompt: |
+      Run the target tests $max_runs times. Identify which test fails
+      most often and the failure mode. Propose a minimal fix that
+      removes the flake without changing test intent.

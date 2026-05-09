@@ -1,0 +1,16 @@
+name: refactor-module
+description: Refactor a module without changing its public API
+goal: Split a fat module into focused submodules; preserve all imports
+params:
+  - name: module
+    default: src/orion_code/agent.py
+    type: str
+tools: [read, grep, edit, write, bash]
+steps:
+  - run: python -c "import ast,sys; t=ast.parse(open('$module').read()); print(len(t.body),'top-level nodes')"
+  - prompt: |
+      Read $module. Identify candidate seams (large classes, long
+      functions, mixed responsibilities). Propose a 3-step refactor
+      plan that keeps every public name importable from $module
+      (use `from .new_loc import *` re-exports if needed).
+      Apply step 1 only; verify pytest still passes.

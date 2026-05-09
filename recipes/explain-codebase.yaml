@@ -1,0 +1,18 @@
+name: explain-codebase
+description: Walk a contributor through what this repo does
+goal: Produce a 5-bullet summary of the codebase + one entrypoint each
+params:
+  - name: depth
+    default: shallow
+    type: str
+    description: shallow | deep
+tools: [read, grep]
+steps:
+  - run: ls -la
+  - run: find . -name "README.md" -not -path "*/node_modules/*" -not -path "*/.venv/*" | head -5
+  - prompt: |
+      List the top 5 entry points in this repo. For each, give:
+        · what it does in one sentence
+        · the path
+        · whether tests exist alongside
+      Depth: $depth.

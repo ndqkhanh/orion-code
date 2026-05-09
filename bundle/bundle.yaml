@@ -1,0 +1,32 @@
+apiVersion: lyra.dev/v3
+kind: SourceBundle
+name: orion-code
+version: 0.4.0
+description: Autonomous coding agent — plan-mode + read/grep/edit/write/bash + verifier gate.
+dual_use: false
+smoke_eval_threshold: 0.95
+persona: persona.md
+skills: skills/
+tools:
+  - kind: native
+    name: orion_read
+  - kind: native
+    name: orion_grep
+  - kind: native
+    name: orion_edit
+  - kind: native
+    name: orion_write
+  - kind: native
+    name: orion_bash
+  - kind: mcp
+    name: orion_code_search
+    server: stdio:./tools/mcp_server.py
+memory:
+  seed: memory/seed.md
+evals:
+  golden: evals/golden.jsonl
+  rubric: evals/rubric.md
+verifier:
+  domain: code
+  command: python verifier/checker.py
+  budget_seconds: 600
